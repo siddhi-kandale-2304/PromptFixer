@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(40 30% 96%);
+  --foreground: hsl(0 0% 7%);
+  --card: hsl(35 25% 88%);
+  --card-foreground: hsl(0 0% 17%);
+  --popover: hsl(35 25% 88%);
+  --popover-foreground: hsl(0 0% 17%);
+  --primary: hsl(35 20% 66%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(35 25% 88%);
+  --secondary-foreground: hsl(0 0% 17%);
+  --muted: hsl(35 25% 88%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(35 20% 66%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(35 15% 80%);
+  --input: hsl(35 15% 85%);
+  --ring: hsl(35 20% 66%);
+  --chart-1: hsl(35 20% 66%);
+  --chart-2: hsl(25 30% 70%);
+  --chart-3: hsl(45 25% 65%);
+  --chart-4: hsl(30 35% 68%);
+  --chart-5: hsl(40 20% 72%);
+  --sidebar-background: hsl(35 25% 88%);
+  --sidebar-foreground: hsl(0 0% 17%);
+  --sidebar-primary: hsl(35 20% 66%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(35 20% 66%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
+  --sidebar-border: hsl(35 15% 80%);
+  --sidebar-ring: hsl(35 20% 66%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --radius: 8px;
+}
+
+.dark {
+  --background: hsl(0 0% 8%);
+  --foreground: hsl(35 25% 90%);
+  --card: hsl(0 0% 12%);
+  --card-foreground: hsl(35 25% 85%);
+  --popover: hsl(0 0% 8%);
+  --popover-foreground: hsl(35 25% 90%);
+  --primary: hsl(35 20% 66%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(0 0% 15%);
+  --secondary-foreground: hsl(35 25% 85%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 60%);
+  --accent: hsl(35 20% 66%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 18%);
+  --ring: hsl(35 20% 66%);
+  --chart-1: hsl(35 20% 66%);
+  --chart-2: hsl(25 30% 70%);
+  --chart-3: hsl(45 25% 65%);
+  --chart-4: hsl(30 35% 68%);
+  --chart-5: hsl(40 20% 72%);
+  --sidebar-background: hsl(0 0% 12%);
+  --sidebar-foreground: hsl(35 25% 85%);
+  --sidebar-primary: hsl(35 20% 66%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(35 20% 66%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
+  --sidebar-border: hsl(0 0% 20%);
+  --sidebar-ring: hsl(35 20% 66%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+.sidebar-button {
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-button:hover {
+  background-color: hsl(35 20% 66%);
+  color: hsl(0 0% 100%);
+  transform: translateX(4px);
+}
+
+.sidebar-button:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, hsl(35 20% 66% / 0.1) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.token-card {
+  background: linear-gradient(135deg, hsl(35 25% 88%) 0%, hsl(35 25% 85%) 100%);
+  border: 1px solid hsl(35 15% 80%);
+  transition: all 0.2s ease-in-out;
+}
+
+.token-card:hover {
+  background: linear-gradient(135deg, hsl(35 25% 86%) 0%, hsl(35 25% 83%) 100%);
+  border-color: hsl(35 20% 66%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(35 20% 66% / 0.15);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, hsl(35 20% 66%) 0%, hsl(35 25% 70%) 100%);
+}
+
+/* Enhanced button styles */
+.btn-primary {
+  background: linear-gradient(135deg, hsl(35 20% 66%) 0%, hsl(35 20% 64%) 100%);
+  border: 1px solid hsl(35 20% 60%);
+  color: hsl(0 0% 100%);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, hsl(35 20% 64%) 0%, hsl(35 20% 62%) 100%);
+  border-color: hsl(35 20% 58%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px hsl(35 20% 66% / 0.2);
+}
+
+/* Enhanced card interactions */
+.interactive-card {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px hsl(35 20% 66% / 0.1);
+  border-color: hsl(35 20% 66%);
+}
+
+/* Improved focus states */
+.focus-visible {
+  outline: 2px solid hsl(35 20% 66%);
+  outline-offset: 2px;
+}
+
+/* Loading animations */
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.loading-pulse {
+  animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Success state indicators */
+.success-indicator {
+  background: linear-gradient(135deg, hsl(120 50% 50%) 0%, hsl(120 50% 45%) 100%);
+  color: hsl(0 0% 100%);
+}
+
+/* Error state indicators */
+.error-indicator {
+  background: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(0 84% 55%) 100%);
+  color: hsl(0 0% 100%);
+}
+
+/* Responsive sidebar enhancements */
+@media (max-width: 768px) {
+  .sidebar-button:hover {
+    transform: translateX(2px);
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-button,
+  .token-card,
+  .interactive-card,
+  .btn-primary {
+    transition: none;
+  }
+  
+  .sidebar-button:hover,
+  .token-card:hover,
+  .interactive-card:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --primary: hsl(35 30% 50%);
+    --border: hsl(35 20% 70%);
+  }
+  
+  .dark {
+    --primary: hsl(35 40% 70%);
+    --border: hsl(35 20% 30%);
+  }
+}
